@@ -23,7 +23,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 SECRET_KEY = 'django-insecure-!_0v%%zr!!*j&3lhvi*v_@$0tx0rbitkecns=_nay64j-$1r^6'
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+DEBUG = False
 
 ALLOWED_HOSTS = ['onyxmonitor.eu.pythonanywhere.com']
 
@@ -31,6 +31,7 @@ ALLOWED_HOSTS = ['onyxmonitor.eu.pythonanywhere.com']
 # Application definition
 
 INSTALLED_APPS = [
+    'core',
     'django.contrib.admin',
     'django.contrib.auth',
     'django.contrib.contenttypes',
