@@ -32,6 +32,7 @@ ALLOWED_HOSTS = ['onyxmonitor.eu.pythonanywhere.com']
 
 INSTALLED_APPS = [
     'core',
+    'registration',
     'django.contrib.admin',
     'django.contrib.auth',
     'django.contrib.contenttypes',
