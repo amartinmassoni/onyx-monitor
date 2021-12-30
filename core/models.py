@@ -7,3 +7,10 @@ class Comportamientos( models.Model ):
     status = models.IntegerField()
     texto = models.TextField()
 
+
+class Resultado( models.Model ):
+    orden = models.IntegerField()
+    texto = models.TextField()
+    direccion = models.URLField()
+
+
