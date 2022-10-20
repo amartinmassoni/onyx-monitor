@@ -6,5 +6,5 @@ urlpatterns = [
     path('', views.index, name='index'),
     path('search/', views.search, name='search'),
     path('capture/', views.capture, name='capture'),
+    path('whatismyip/', views.whatismyip, name='whatismyip'),
 ]
-

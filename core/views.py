@@ -4,6 +4,7 @@ from django.views.decorators.csrf import csrf_exempt
 from django.contrib.auth.decorators import login_required
 import time
 import pprint
+import json
 import tempfile
 from .models import Comportamientos, Resultado
 
@@ -19,7 +20,7 @@ def capture( request ):
     f = open( filename, 'w' )
     f.write( request.method )
     f.write( '\n' )
-    f.write( pprint.pformat( request.body ) )
+    pprint.pprint( json.loads( request.body ), stream = f )
     f.close()
     return HttpResponse( "OK" )
 
@@ -36,3 +37,7 @@ def search( request ):
     datos.append( "</body>" )
     datos.append( "</html>" )
     return HttpResponse( "\n".join( datos ) )
+
+def whatismyip( request ):
+    remote_addr = request.META.get( 'HTTP_X_FORWARDED_FOR', request.META.get( 'REMOTE_ADDR', '<not found>' ) )
+    return HttpResponse( remote_addr + "\n", content_type = "text/plain" )
