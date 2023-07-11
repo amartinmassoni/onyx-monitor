@@ -7,4 +7,5 @@ urlpatterns = [
     path('search/', views.search, name='search'),
     path('capture/', views.capture, name='capture'),
     path('whatismyip/', views.whatismyip, name='whatismyip'),
+    path('genpass/', views.generate_passwords, name='generate_passwords'),
 ]
