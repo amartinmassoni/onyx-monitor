@@ -7,6 +7,7 @@ import pprint
 import json
 import tempfile
 import random
+import qrcode
 from .models import Comportamientos, Resultado
 
 # Create your views here.
@@ -58,4 +59,14 @@ def generate_passwords( request ):
     datos.append( "</body>" )
     datos.append( "</html>" )
     return HttpResponse( "\n".join( datos ) )
+
+def wifi_qr_code( request ):
+    if 'ssid' in request.GET and 'password' in request.GET:
+        ssid = request.GET['ssid']
+        password = request.GET['password']
+        clave_wifi = f"WIFI:S:%s;T:WPA;P:%s;;" % (ssid, password)
+        qrcode.make(clave_wifi).save('/tmp/clave_wifi.png', scale=5)
+        return HttpResponse(open('/tmp/clave_wifi.png', 'rb').read(), content_type="image/png")
+    else:
+        return HttpResponse( "Need to provide parameters ssid and password" )
 
